@@ -35,6 +35,11 @@ data class AuthRefreshRequestDto(
 )
 
 @JsonClass(generateAdapter = true)
+data class AuthRecoverRequestDto(
+    val email: String,
+)
+
+@JsonClass(generateAdapter = true)
 data class AuthUserDto(
     val id: String? = null,
     val email: String? = null,
@@ -109,9 +114,32 @@ data class ResourceDto(
     @Json(name = "storage_bucket") val storageBucket: String? = null,
     @Json(name = "storage_path") val storagePath: String? = null,
     @Json(name = "external_url") val externalUrl: String? = null,
+    @Json(name = "content_url") val contentUrl: String? = null,
     val tags: List<String>? = null,
     @Json(name = "is_published") val isPublished: Boolean? = null,
     @Json(name = "created_at") val createdAt: String? = null,
+)
+
+@JsonClass(generateAdapter = true)
+data class AdminResourceWriteDto(
+    @Json(name = "category_id") val categoryId: Long,
+    @Json(name = "content_type") val contentType: String,
+    val title: String,
+    @Json(name = "title_en") val titleEn: String,
+    @Json(name = "title_kn") val titleKn: String,
+    val description: String,
+    @Json(name = "description_en") val descriptionEn: String,
+    @Json(name = "description_kn") val descriptionKn: String,
+    @Json(name = "thumbnail_url") val thumbnailUrl: String? = null,
+    @Json(name = "external_url") val externalUrl: String? = null,
+    @Json(name = "content_url") val contentUrl: String? = null,
+    @Json(name = "price_inr") val priceInr: Double,
+    @Json(name = "is_published") val isPublished: Boolean,
+)
+
+@JsonClass(generateAdapter = true)
+data class AdminResourcePublishPatchDto(
+    @Json(name = "is_published") val isPublished: Boolean,
 )
 
 @JsonClass(generateAdapter = true)
@@ -125,6 +153,7 @@ data class ProfileDto(
     @Json(name = "bio_en") val bioEn: String? = null,
     @Json(name = "bio_kn") val bioKn: String? = null,
     @Json(name = "avatar_url") val avatarUrl: String? = null,
+    val role: String? = null,
 )
 
 @JsonClass(generateAdapter = true)
@@ -255,12 +284,14 @@ fun ResourceDto.toDomain(config: SupabaseConfig): ContentItem {
         isFeaturedEditorial = isFeaturedEditorial ?: false,
         isPopular = isPopular ?: false,
         thumbnailArt = parsedArt,
-        externalUrl = SupabaseConfig.sanitizeExternalUrl(externalUrl).orEmpty(),
+        externalUrl = (SupabaseConfig.sanitizeExternalUrl(externalUrl)
+            ?: SupabaseConfig.sanitizeExternalUrl(contentUrl)).orEmpty(),
         tags = cleanTags,
         categoryId = categoryId,
         thumbnailUrl = resolvedThumbUrl,
         storageBucket = storageBucket?.trim()?.takeIf { it.isNotEmpty() },
         storagePath = storagePath?.trim()?.takeIf { it.isNotEmpty() },
+        isPublished = isPublished ?: false,
     )
 }
 
@@ -296,5 +327,6 @@ fun ProfileDto.toDomain(fallbackEmail: String? = null): UserProfile {
         bioEn = cleanBioEn,
         bioKn = cleanBioKn,
         avatarUrl = SupabaseConfig.sanitizeExternalUrl(avatarUrl),
+        role = role?.trim()?.lowercase()?.takeIf { it.isNotBlank() } ?: "learner",
     )
 }

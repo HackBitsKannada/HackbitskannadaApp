@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.rounded.Logout
+import androidx.compose.material.icons.outlined.AdminPanelSettings
 import androidx.compose.material.icons.outlined.Bookmarks
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Edit
@@ -62,7 +63,9 @@ import com.example.R
 import com.example.domain.models.AppLanguage
 import com.example.domain.models.ThemePreference
 import com.example.domain.models.UserProfile
-import com.example.presentation.ui.components.AuthAccountCard
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import com.example.presentation.ui.components.EditProfileDialog
 import com.example.presentation.ui.components.InfoDocumentDialog
 import com.example.presentation.ui.components.InfoDocumentType
@@ -79,6 +82,10 @@ fun ProfileScreen(
     onOpenBookmarks: () -> Unit,
     onOpenNotifications: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenLogin: () -> Unit = {},
+    onOpenRegister: () -> Unit = {},
+    onOpenForgotPassword: () -> Unit = {},
+    onOpenAdminDashboard: () -> Unit = {},
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -142,15 +149,11 @@ fun ProfileScreen(
             // Account / User Card
             item {
                 if (!state.session.isAuthenticated) {
-                    AuthAccountCard(
+                    GuestAccountCard(
                         isSupabaseConfigured = state.isSupabaseConfigured,
-                        isBusy = state.isAuthBusy,
-                        errorMessage = state.authErrorMessage,
-                        formError = state.authFormError,
-                        confirmationNoticeEmail = confirmationEmail,
-                        onSignIn = viewModel::signIn,
-                        onSignUp = viewModel::signUp,
-                        onClearError = viewModel::clearAuthError,
+                        onSignInClick = onOpenLogin,
+                        onCreateAccountClick = onOpenRegister,
+                        onForgotPasswordClick = onOpenForgotPassword,
                     )
                 } else {
                     val activeProfile = state.profile
@@ -212,6 +215,20 @@ fun ProfileScreen(
                                     modifier = Modifier.weight(1f),
                                     verticalArrangement = Arrangement.spacedBy(2.dp),
                                 ) {
+                                    if (activeProfile?.isAdmin == true) {
+                                        Surface(
+                                            shape = MaterialTheme.shapes.small,
+                                            color = MaterialTheme.colorScheme.secondaryContainer,
+                                            modifier = Modifier.testTag("profile_admin_badge"),
+                                        ) {
+                                            Text(
+                                                text = stringResource(R.string.admin_badge_label),
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                                            )
+                                        }
+                                    }
                                     if (roleLabel.isNotBlank()) {
                                         Text(
                                             text = roleLabel,
@@ -308,6 +325,28 @@ fun ProfileScreen(
                                 )
                             }
                         }
+                    }
+                }
+            }
+
+            if (!state.session.isAuthenticated || state.profile?.isAdmin == true) {
+                item {
+                    ProfileSectionGroup(title = stringResource(R.string.admin_profile_section)) {
+                        ProfileMenuRow(
+                            icon = Icons.Outlined.AdminPanelSettings,
+                            title = if (state.session.isAuthenticated) {
+                                stringResource(R.string.admin_dashboard_title)
+                            } else {
+                                stringResource(R.string.auth_profile_admin_signin_title)
+                            },
+                            subtitle = if (state.session.isAuthenticated) {
+                                stringResource(R.string.admin_profile_row_subtitle)
+                            } else {
+                                stringResource(R.string.auth_profile_admin_signin_subtitle)
+                            },
+                            onClick = onOpenAdminDashboard,
+                            testTag = "profile_admin_dashboard_row",
+                        )
                     }
                 }
             }
@@ -536,6 +575,94 @@ fun ProfileScreen(
             onDismiss = { showEditProfileDialog = false },
             onSave = viewModel::updateProfile,
         )
+    }
+}
+
+@Composable
+private fun GuestAccountCard(
+    isSupabaseConfigured: Boolean,
+    onSignInClick: () -> Unit,
+    onCreateAccountClick: () -> Unit,
+    onForgotPasswordClick: () -> Unit,
+) {
+    Surface(
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("guest_profile_card"),
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+    ) {
+        Column(
+            modifier = Modifier.padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.auth_guest_badge),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.secondary,
+            )
+            Text(
+                text = stringResource(R.string.auth_card_title_signin),
+                style = MaterialTheme.typography.headlineSmall,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = stringResource(R.string.auth_card_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            if (!isSupabaseConfigured) {
+                InlineStatusBanner(
+                    message = stringResource(R.string.state_not_configured_subtitle),
+                )
+            }
+
+            Button(
+                onClick = onSignInClick,
+                shape = MaterialTheme.shapes.small,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("profile_open_login_button"),
+            ) {
+                Text(stringResource(R.string.auth_action_signin))
+            }
+
+            OutlinedButton(
+                onClick = onCreateAccountClick,
+                shape = MaterialTheme.shapes.small,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("profile_open_register_button"),
+            ) {
+                Text(stringResource(R.string.auth_login_create_account))
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                TextButton(
+                    onClick = onForgotPasswordClick,
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("profile_open_forgot_button"),
+                ) {
+                    Text(
+                        text = stringResource(R.string.auth_login_forgot_password),
+                        color = MaterialTheme.colorScheme.secondary,
+                    )
+                }
+            }
+        }
     }
 }
 

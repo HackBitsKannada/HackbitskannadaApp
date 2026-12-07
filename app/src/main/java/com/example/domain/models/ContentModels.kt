@@ -81,6 +81,7 @@ data class ContentItem(
     val thumbnailUrl: String? = null,
     val storageBucket: String? = null,
     val storagePath: String? = null,
+    val isPublished: Boolean = true,
 ) {
     val isFree: Boolean get() = priceInr <= 0.0
 

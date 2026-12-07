@@ -2,6 +2,8 @@ package com.example
 
 import com.example.data.local.AuthSessionStore
 import com.example.data.local.PersistedAuthSession
+import com.example.data.remote.AdminResourcePublishPatchDto
+import com.example.data.remote.AdminResourceWriteDto
 import com.example.data.remote.AuthRefreshRequestDto
 import com.example.data.remote.AuthSessionResponseDto
 import com.example.data.remote.AuthSignInRequestDto
@@ -492,6 +494,10 @@ class AuthLibraryUnitTest {
         override suspend fun signOut(bearer: String): Response<Unit> = Response.success(Unit)
         override suspend fun getUser(bearer: String): Response<AuthUserDto> =
             Response.success(AuthUserDto(id = nextUserId, email = "${nextUserId}@example.com"))
+        override suspend fun recoverPassword(
+            redirectTo: String,
+            body: com.example.data.remote.AuthRecoverRequestDto,
+        ): Response<Unit> = Response.success(Unit)
     }
 
     private class ScopedFakePostgrestApi : SupabasePostgrestApi {
@@ -654,5 +660,39 @@ class AuthLibraryUnitTest {
             bookmarks.removeAll { it.userId == uid && it.resourceId == rid }
             return Response.success(Unit)
         }
+
+        override suspend fun getAllResourcesForAdmin(
+            bearer: String,
+            select: String,
+            order: String,
+        ): Response<List<ResourceDto>> = Response.error(403, """{"message":"Admin only"}""".toResponseBody("application/json".toMediaType()))
+
+        override suspend fun getAllCategoriesForAdmin(
+            bearer: String,
+            select: String,
+            order: String,
+        ): Response<List<CategoryDto>> = Response.error(403, """{"message":"Admin only"}""".toResponseBody("application/json".toMediaType()))
+
+        override suspend fun createResource(
+            bearer: String,
+            body: AdminResourceWriteDto,
+        ): Response<List<ResourceDto>> = Response.error(403, """{"message":"Admin only"}""".toResponseBody("application/json".toMediaType()))
+
+        override suspend fun updateResource(
+            bearer: String,
+            idFilter: String,
+            body: AdminResourceWriteDto,
+        ): Response<List<ResourceDto>> = Response.error(403, """{"message":"Admin only"}""".toResponseBody("application/json".toMediaType()))
+
+        override suspend fun setResourcePublished(
+            bearer: String,
+            idFilter: String,
+            body: AdminResourcePublishPatchDto,
+        ): Response<List<ResourceDto>> = Response.error(403, """{"message":"Admin only"}""".toResponseBody("application/json".toMediaType()))
+
+        override suspend fun deleteResource(
+            bearer: String,
+            idFilter: String,
+        ): Response<Unit> = Response.error(403, """{"message":"Admin only"}""".toResponseBody("application/json".toMediaType()))
     }
 }

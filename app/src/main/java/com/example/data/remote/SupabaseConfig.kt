@@ -16,6 +16,7 @@ import java.net.URI
 object SupabaseClientConfig {
     const val PROJECT_URL: String = "https://oqiehalwjmrvlgedqmuw.supabase.co"
     const val PUBLISHABLE_KEY: String = "sb_publishable_90oB-gFH7HnX1HbUVWss3g_YiKOkaMb"
+    const val PASSWORD_RESET_REDIRECT_URL: String = "https://hackbitskannada.in/auth/reset-password"
 }
 
 data class SupabaseConfig(

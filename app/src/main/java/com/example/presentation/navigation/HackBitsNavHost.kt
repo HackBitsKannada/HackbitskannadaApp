@@ -36,18 +36,27 @@ import com.example.data.AppContainer
 import com.example.domain.models.AppLanguage
 import com.example.domain.models.ContentType
 import com.example.domain.models.LibrarySection
+import com.example.domain.repositories.AuthSessionState
 import com.example.presentation.ui.components.HackBitsBottomBar
 import com.example.presentation.ui.components.HackBitsNavigationRail
 import com.example.presentation.ui.components.NotificationsBottomSheet
 import com.example.presentation.ui.components.TopNavDestination
+import com.example.presentation.ui.screens.AdminDashboardScreen
+import com.example.presentation.ui.screens.AdminResourceEditorScreen
 import com.example.presentation.ui.screens.CategoryListingScreen
 import com.example.presentation.ui.screens.ContentDetailScreen
 import com.example.presentation.ui.screens.ExploreScreen
+import com.example.presentation.ui.screens.ForgotPasswordScreen
 import com.example.presentation.ui.screens.HomeScreen
 import com.example.presentation.ui.screens.LibraryScreen
+import com.example.presentation.ui.screens.LoginScreen
 import com.example.presentation.ui.screens.ProfileScreen
+import com.example.presentation.ui.screens.RegisterScreen
 import com.example.presentation.ui.screens.SettingsScreen
+import com.example.presentation.viewmodels.AdminDashboardViewModel
+import com.example.presentation.viewmodels.AdminResourceEditorViewModel
 import com.example.presentation.viewmodels.AppSettingsViewModel
+import com.example.presentation.viewmodels.AuthViewModel
 import com.example.presentation.viewmodels.CategoryViewModel
 import com.example.presentation.viewmodels.DetailViewModel
 import com.example.presentation.viewmodels.ExploreViewModel
@@ -69,12 +78,16 @@ fun HackBitsNavHost(
     val preferences by settingsViewModel.preferences.collectAsStateWithLifecycle()
     val notifications by settingsViewModel.notifications.collectAsStateWithLifecycle()
     val unreadCount by settingsViewModel.unreadNotificationCount.collectAsStateWithLifecycle()
+    val authSession by container.authRepository.observeSession()
+        .collectAsStateWithLifecycle(initialValue = AuthSessionState(isAuthenticated = false))
     val isKannada = preferences.language == AppLanguage.KANNADA
 
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
     var showNotificationsSheet by remember { mutableStateOf(false) }
     val signInActionLabel = stringResource(R.string.auth_action_signin)
+    val msgSignedIn = stringResource(R.string.auth_msg_signed_in)
+    val msgLearnerNotice = stringResource(R.string.auth_admin_role_learner_notice)
 
     LaunchedEffect(container) {
         container.authRepository.refreshSessionIfNeeded()
@@ -115,8 +128,32 @@ fun HackBitsNavHost(
                 actionLabel = signInActionLabel,
             )
             if (result == SnackbarResult.ActionPerformed) {
-                navigateTopLevel(TopNavDestination.PROFILE)
+                navController.navigate(AppRoutes.login()) {
+                    launchSingleTop = true
+                }
             }
+        }
+    }
+
+    fun handleAuthCompleted(isAdmin: Boolean, redirectToAdmin: Boolean) {
+        val hasLoginInBackStack = runCatching {
+            navController.getBackStackEntry(AppRoutes.LOGIN)
+        }.isSuccess
+        val authRootRoute = if (hasLoginInBackStack) AppRoutes.LOGIN else AppRoutes.REGISTER
+
+        if (isAdmin) {
+            showMessage(msgSignedIn)
+            navController.navigate(AppRoutes.ADMIN_DASHBOARD) {
+                popUpTo(authRootRoute) { inclusive = true }
+                launchSingleTop = true
+            }
+        } else {
+            if (redirectToAdmin) {
+                showMessage(msgLearnerNotice)
+            } else {
+                showMessage(msgSignedIn)
+            }
+            navController.popBackStack(authRootRoute, inclusive = true)
         }
     }
 
@@ -223,7 +260,11 @@ fun HackBitsNavHost(
                                 isKannada = isKannada,
                                 onOpenContent = { id -> navController.navigate(AppRoutes.detail(id)) },
                                 onNavigateExplore = { navigateTopLevel(TopNavDestination.EXPLORE) },
-                                onNavigateProfile = { navigateTopLevel(TopNavDestination.PROFILE) },
+                                onNavigateProfile = {
+                                    navController.navigate(AppRoutes.login()) {
+                                        launchSingleTop = true
+                                    }
+                                },
                                 onShowMessage = ::showMessage,
                                 onShowAuthRequired = ::showAuthRequiredMessage,
                             )
@@ -255,6 +296,30 @@ fun HackBitsNavHost(
                                 },
                                 onOpenNotifications = { showNotificationsSheet = true },
                                 onOpenSettings = { navController.navigate(AppRoutes.SETTINGS) },
+                                onOpenLogin = {
+                                    navController.navigate(AppRoutes.login()) {
+                                        launchSingleTop = true
+                                    }
+                                },
+                                onOpenRegister = {
+                                    navController.navigate(AppRoutes.register()) {
+                                        launchSingleTop = true
+                                    }
+                                },
+                                onOpenForgotPassword = {
+                                    navController.navigate(AppRoutes.FORGOT_PASSWORD) {
+                                        launchSingleTop = true
+                                    }
+                                },
+                                onOpenAdminDashboard = {
+                                    if (authSession.isAuthenticated) {
+                                        navController.navigate(AppRoutes.ADMIN_DASHBOARD)
+                                    } else {
+                                        navController.navigate(AppRoutes.login(AppRoutes.ADMIN_REDIRECT)) {
+                                            launchSingleTop = true
+                                        }
+                                    }
+                                },
                                 onShowMessage = ::showMessage,
                             )
                         }
@@ -316,6 +381,157 @@ fun HackBitsNavHost(
                                 viewModel = settingsViewModel,
                                 isSupabaseConfigured = container.supabaseConfig.isConfigured,
                                 onBack = { navController.popBackStack() },
+                            )
+                        }
+
+                        composable(
+                            route = AppRoutes.LOGIN,
+                            arguments = listOf(
+                                navArgument(AppRoutes.LOGIN_REDIRECT_ARG) {
+                                    type = NavType.StringType
+                                    nullable = true
+                                    defaultValue = null
+                                },
+                            ),
+                        ) { backStackEntry ->
+                            val redirectTo = backStackEntry.arguments?.getString(AppRoutes.LOGIN_REDIRECT_ARG)
+                            val authViewModel: AuthViewModel = viewModel(
+                                factory = AuthViewModel.Factory(
+                                    isSupabaseConfigured = container.supabaseConfig.isConfigured,
+                                    redirectToAdmin = redirectTo == AppRoutes.ADMIN_REDIRECT,
+                                    authRepository = container.authRepository,
+                                    profileRepository = container.profileRepository,
+                                    bookmarkRepository = container.bookmarkRepository,
+                                ),
+                            )
+                            LoginScreen(
+                                viewModel = authViewModel,
+                                onBack = { navController.popBackStack() },
+                                onSignedIn = ::handleAuthCompleted,
+                                onNavigateRegister = {
+                                    navController.navigate(AppRoutes.register(redirectTo)) {
+                                        launchSingleTop = true
+                                    }
+                                },
+                                onNavigateForgotPassword = {
+                                    navController.navigate(AppRoutes.FORGOT_PASSWORD) {
+                                        launchSingleTop = true
+                                    }
+                                },
+                                onShowMessage = ::showMessage,
+                            )
+                        }
+
+                        composable(
+                            route = AppRoutes.REGISTER,
+                            arguments = listOf(
+                                navArgument(AppRoutes.LOGIN_REDIRECT_ARG) {
+                                    type = NavType.StringType
+                                    nullable = true
+                                    defaultValue = null
+                                },
+                            ),
+                        ) { backStackEntry ->
+                            val redirectTo = backStackEntry.arguments?.getString(AppRoutes.LOGIN_REDIRECT_ARG)
+                            val authViewModel: AuthViewModel = viewModel(
+                                factory = AuthViewModel.Factory(
+                                    isSupabaseConfigured = container.supabaseConfig.isConfigured,
+                                    redirectToAdmin = redirectTo == AppRoutes.ADMIN_REDIRECT,
+                                    authRepository = container.authRepository,
+                                    profileRepository = container.profileRepository,
+                                    bookmarkRepository = container.bookmarkRepository,
+                                ),
+                            )
+                            RegisterScreen(
+                                viewModel = authViewModel,
+                                onBack = { navController.popBackStack() },
+                                onSignedIn = ::handleAuthCompleted,
+                                onNavigateLogin = {
+                                    val popped = navController.popBackStack(AppRoutes.LOGIN, inclusive = false)
+                                    if (!popped) {
+                                        navController.navigate(AppRoutes.login(redirectTo)) {
+                                            launchSingleTop = true
+                                        }
+                                    }
+                                },
+                                onShowMessage = ::showMessage,
+                            )
+                        }
+
+                        composable(AppRoutes.FORGOT_PASSWORD) {
+                            val authViewModel: AuthViewModel = viewModel(
+                                factory = AuthViewModel.Factory(
+                                    isSupabaseConfigured = container.supabaseConfig.isConfigured,
+                                    redirectToAdmin = false,
+                                    authRepository = container.authRepository,
+                                    profileRepository = container.profileRepository,
+                                    bookmarkRepository = container.bookmarkRepository,
+                                ),
+                            )
+                            ForgotPasswordScreen(
+                                viewModel = authViewModel,
+                                onBack = { navController.popBackStack() },
+                                onShowMessage = ::showMessage,
+                            )
+                        }
+
+                        composable(AppRoutes.ADMIN_DASHBOARD) {
+                            LaunchedEffect(authSession.isAuthenticated) {
+                                if (!authSession.isAuthenticated) {
+                                    navController.navigate(AppRoutes.login(AppRoutes.ADMIN_REDIRECT)) {
+                                        popUpTo(AppRoutes.ADMIN_DASHBOARD) { inclusive = true }
+                                        launchSingleTop = true
+                                    }
+                                }
+                            }
+                            if (authSession.isAuthenticated) {
+                                val adminDashboardViewModel: AdminDashboardViewModel = viewModel(
+                                    factory = AdminDashboardViewModel.Factory(
+                                        authRepository = container.authRepository,
+                                        profileRepository = container.profileRepository,
+                                        adminResourceRepository = container.adminResourceRepository,
+                                        categoryRepository = container.categoryRepository,
+                                    ),
+                                )
+                                AdminDashboardScreen(
+                                    viewModel = adminDashboardViewModel,
+                                    isKannada = isKannada,
+                                    onBack = { navController.popBackStack() },
+                                    onCreateResource = { navController.navigate(AppRoutes.adminEditor()) },
+                                    onEditResource = { resourceId ->
+                                        navController.navigate(AppRoutes.adminEditor(resourceId))
+                                    },
+                                    onShowMessage = ::showMessage,
+                                )
+                            }
+                        }
+
+                        composable(
+                            route = AppRoutes.ADMIN_EDITOR,
+                            arguments = listOf(
+                                navArgument(AppRoutes.ADMIN_EDITOR_ARG) {
+                                    type = NavType.StringType
+                                    nullable = true
+                                    defaultValue = null
+                                },
+                            ),
+                        ) { backStackEntry ->
+                            val resourceId = backStackEntry.arguments?.getString(AppRoutes.ADMIN_EDITOR_ARG)
+                            val editorViewModel: AdminResourceEditorViewModel = viewModel(
+                                factory = AdminResourceEditorViewModel.Factory(
+                                    resourceId = resourceId,
+                                    authRepository = container.authRepository,
+                                    profileRepository = container.profileRepository,
+                                    adminResourceRepository = container.adminResourceRepository,
+                                    categoryRepository = container.categoryRepository,
+                                ),
+                            )
+                            AdminResourceEditorScreen(
+                                viewModel = editorViewModel,
+                                isKannada = isKannada,
+                                onBack = { navController.popBackStack() },
+                                onSaved = { navController.popBackStack() },
+                                onShowMessage = ::showMessage,
                             )
                         }
                     }

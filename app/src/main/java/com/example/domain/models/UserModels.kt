@@ -26,7 +26,11 @@ data class UserProfile(
     val bioEn: String,
     val bioKn: String,
     val avatarUrl: String? = null,
-)
+    val role: String = "learner",
+) {
+    val isAdmin: Boolean
+        get() = role.equals("admin", ignoreCase = true)
+}
 
 data class UserPreferences(
     val language: AppLanguage = AppLanguage.ENGLISH,

@@ -13,6 +13,7 @@ import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.Header
 import retrofit2.http.Headers
+import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Path
 import retrofit2.http.Query
@@ -31,6 +32,12 @@ interface SupabaseAuthApi {
 
     @POST("auth/v1/logout")
     suspend fun signOut(@Header("Authorization") bearer: String): Response<Unit>
+
+    @POST("auth/v1/recover")
+    suspend fun recoverPassword(
+        @Query("redirect_to") redirectTo: String,
+        @Body body: AuthRecoverRequestDto,
+    ): Response<Unit>
 
     @GET("auth/v1/user")
     suspend fun getUser(@Header("Authorization") bearer: String): Response<AuthUserDto>
@@ -94,6 +101,49 @@ interface SupabasePostgrestApi {
         @Header("Authorization") bearer: String,
         @Query("user_id") userIdFilter: String,
         @Query("resource_id") resourceIdFilter: String,
+    ): Response<Unit>
+
+    @GET("rest/v1/resources")
+    suspend fun getAllResourcesForAdmin(
+        @Header("Authorization") bearer: String,
+        @Query("select") select: String = "*",
+        @Query("order") order: String = "created_at.desc",
+    ): Response<List<ResourceDto>>
+
+    @GET("rest/v1/categories")
+    suspend fun getAllCategoriesForAdmin(
+        @Header("Authorization") bearer: String,
+        @Query("select") select: String = "*",
+        @Query("order") order: String = "sort_order.asc",
+    ): Response<List<CategoryDto>>
+
+    @Headers("Prefer: return=representation")
+    @POST("rest/v1/resources")
+    suspend fun createResource(
+        @Header("Authorization") bearer: String,
+        @Body body: AdminResourceWriteDto,
+    ): Response<List<ResourceDto>>
+
+    @Headers("Prefer: return=representation")
+    @PATCH("rest/v1/resources")
+    suspend fun updateResource(
+        @Header("Authorization") bearer: String,
+        @Query("id") idFilter: String,
+        @Body body: AdminResourceWriteDto,
+    ): Response<List<ResourceDto>>
+
+    @Headers("Prefer: return=representation")
+    @PATCH("rest/v1/resources")
+    suspend fun setResourcePublished(
+        @Header("Authorization") bearer: String,
+        @Query("id") idFilter: String,
+        @Body body: AdminResourcePublishPatchDto,
+    ): Response<List<ResourceDto>>
+
+    @DELETE("rest/v1/resources")
+    suspend fun deleteResource(
+        @Header("Authorization") bearer: String,
+        @Query("id") idFilter: String,
     ): Response<Unit>
 }
 

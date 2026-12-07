@@ -23,7 +23,15 @@ interface AuthRepository {
         fullName: String,
     ): Result<AuthSignUpResult>
 
-    suspend fun signInWithEmail(email: String, password: String): Result<AuthSessionState>
+    suspend fun signInWithEmail(
+        email: String,
+        password: String,
+        rememberSession: Boolean = true,
+    ): Result<AuthSessionState>
+
+    suspend fun sendPasswordReset(email: String): Result<Unit> =
+        Result.failure(UnsupportedOperationException("Password reset not implemented."))
+
     suspend fun signOut(): Result<Unit>
     suspend fun refreshSessionIfNeeded(): Result<AuthSessionState?>
     suspend fun currentAccessToken(): String?

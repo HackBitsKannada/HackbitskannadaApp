@@ -7,12 +7,14 @@ import com.example.data.remote.NetworkStatusProvider
 import com.example.data.remote.SupabaseClientBundle
 import com.example.data.remote.SupabaseConfig
 import com.example.data.repositories.LibraryRepositoryImpl
+import com.example.data.repositories.SupabaseAdminRepositoryImpl
 import com.example.data.repositories.SupabaseAuthRepositoryImpl
 import com.example.data.repositories.SupabaseBookmarkRepositoryImpl
 import com.example.data.repositories.SupabaseCategoryRepositoryImpl
 import com.example.data.repositories.SupabaseProfileRepositoryImpl
 import com.example.data.repositories.SupabaseResourceRepositoryImpl
 import com.example.data.repositories.UserPreferencesRepositoryImpl
+import com.example.domain.repositories.AdminResourceRepository
 import com.example.domain.repositories.AuthRepository
 import com.example.domain.repositories.BookmarkRepository
 import com.example.domain.repositories.CategoryRepository
@@ -55,6 +57,14 @@ class AppContainer(context: Context) {
     val bookmarkRepository: BookmarkRepository = SupabaseBookmarkRepositoryImpl(
         client = supabaseClient,
         authRepository = authRepository,
+        networkStatus = networkStatusProvider,
+    )
+
+    val adminResourceRepository: AdminResourceRepository = SupabaseAdminRepositoryImpl(
+        client = supabaseClient,
+        authRepository = authRepository,
+        profileRepository = profileRepository,
+        contentRepository = contentRepository,
         networkStatus = networkStatusProvider,
     )
 
