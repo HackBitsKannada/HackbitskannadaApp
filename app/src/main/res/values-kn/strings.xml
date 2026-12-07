@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HackBitsKannada</string>
+    <string name="brand_wordmark_hackbits">HackBits</string>
+    <string name="brand_wordmark_kannada">ಕನ್ನಡ</string>
+    <string name="brand_tagline">ತಂತ್ರಜ್ಞಾನ ಪ್ರಕಟಣೆ ಮತ್ತು ಡಿಜಿಟಲ್ ಸಂಪನ್ಮೂಲ ವೇದಿಕೆ</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">ಮುಖಪುಟ</string>
+    <string name="nav_explore">ಅನ್ವೇಷಿಸಿ</string>
+    <string name="nav_library">ಗ್ರಂಥಾಲಯ</string>
+    <string name="nav_profile">ಪ್ರೊಫೈಲ್</string>
+
+    <!-- Greetings -->
+    <string name="greeting_morning">ಶುಭೋದಯ, %1$s</string>
+    <string name="greeting_afternoon">ಶುಭ ಮಧ್ಯಾಹ್ನ, %1$s</string>
+    <string name="greeting_evening">ಶುಭ ಸಂಜೆ, %1$s</string>
+    <string name="greeting_subtitle">ಆಯ್ದ ಎಂಜಿನಿಯರಿಂಗ್ ಲೇಖನಗಳು, ಟೂಲ್‌ಗಳು ಮತ್ತು ಕನ್ನಡ ಟೆಕ್ ಮಾರ್ಗದರ್ಶಿಗಳು</string>
+
+    <!-- Top Actions & Search -->
+    <string name="cd_notifications">ಸೂಚನೆಗಳು</string>
+    <string name="cd_back">ಹಿಂದಕ್ಕೆ ಹೋಗಿ</string>
+    <string name="cd_clear_search">ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="cd_bookmark">ಬುಕ್‌ಮಾರ್ಕ್ ಬದಲಿಸಿ</string>
+    <string name="cd_save_resource">ಸಂಪನ್ಮೂಲ ಉಳಿಸಿ</string>
+    <string name="cd_share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="search_home_placeholder">ಮಾರ್ಗದರ್ಶಿ, Tools, eBooks, Apps ಹುಡುಕಿ…</string>
+    <string name="search_category_placeholder">%1$s ನಲ್ಲಿ ಹುಡುಕಿ…</string>
+    <string name="search_results_header">ಹುಡುಕಾಟದ ಫಲಿತಾಂಶಗಳು (%1$d)</string>
+    <string name="search_no_results">\"%1$s\" ಗೆ ಹೊಂದಾಣಿಕೆಯಾಗುವ ಸಂಪನ್ಮೂಲಗಳು ಕಂಡುಬಂದಿಲ್ಲ.</string>
+
+    <!-- Home Sections -->
+    <string name="section_categories">ವರ್ಗಗಳು</string>
+    <string name="section_latest_resources">ಇತ್ತೀಚಿನ ಸಂಪನ್ಮೂಲಗಳು</string>
+    <string name="section_featured_editorial">ವಿಶೇಷ ಸಂಪಾದಕೀಯ</string>
+    <string name="section_learning_tracks">ಕಲಿಕಾ ವಿಭಾಗಗಳು</string>
+    <string name="section_recent_resources">ಇತ್ತೀಚಿನ ಪ್ರಕಟಣೆಗಳು</string>
+    <string name="section_popular_tools">ಜನಪ್ರಿಯ Tools</string>
+    <string name="section_featured_ebooks">ವಿಶೇಷ eBooks</string>
+    <string name="section_recommended_videos">ಶಿಫಾರಸು ಮಾಡಿದ ವೀಡಿಯೊಗಳು</string>
+    <string name="section_latest_apps">ಹೊಸ Applications</string>
+    <string name="section_follow_brand">HackBitsKannada ಅನುಸರಿಸಿ</string>
+    <string name="follow_description">ಕನ್ನಡ ಡೆವಲಪರ್‌ಗಳು, ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಸೈಬರ್‌ಸೆಕ್ಯುರಿಟಿ ಕಲಿಯುವವರ ಅಧಿಕೃತ ಸಮುದಾಯವನ್ನು ಸೇರಿ.</string>
+    <string name="action_see_all">ಎಲ್ಲವನ್ನೂ ನೋಡಿ</string>
+    <string name="action_read_issue">ಸಂಪೂರ್ಣ ಓದಿ</string>
+    <string name="editorial_issue_label">ಸಂಚಿಕೆ 14 • ಸಂಪಾದಕೀಯ</string>
+
+    <!-- Channels -->
+    <string name="channel_youtube">YouTube</string>
+    <string name="channel_github">GitHub</string>
+    <string name="channel_telegram">ಸಮುದಾಯ</string>
+    <string name="channel_web">ಜರ್ನಲ್</string>
+
+    <!-- Learning Tracks -->
+    <string name="track_android">Android ಮತ್ತು Kotlin</string>
+    <string name="track_cybersecurity">Cybersecurity</string>
+    <string name="track_linux">Linux ಮತ್ತು CLI</string>
+    <string name="track_python">Python ಮತ್ತು AI</string>
+    <string name="track_web">Web ಮತ್ತು APIs</string>
+
+    <!-- Explore & Categories -->
+    <string name="explore_title">ಸಂಪನ್ಮೂಲ ಅನ್ವೇಷಣೆ</string>
+    <string name="explore_subtitle">ಆಳವಾದ ತಾಂತ್ರಿಕ ಪಾಠಗಳು, ಉಪಯುಕ್ತ Tools, ಕೈಪಿಡಿಗಳು ಮತ್ತು Android Apps.</string>
+    <string name="category_videos">YouTube ವೀಡಿಯೊಗಳು</string>
+    <string name="category_videos_desc">ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ವ್ಯವಸ್ಥಿತ ವೀಡಿಯೊ ಪಾಠಗಳು</string>
+    <string name="category_tools">Tools</string>
+    <string name="category_tools_desc">CLI ಉಪಕರಣಗಳು, ಸೆಕ್ಯುರಿಟಿ ಸ್ಕ್ಯಾನರ್‌ಗಳು ಮತ್ತು ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು</string>
+    <string name="category_ebooks">eBooks</string>
+    <string name="category_ebooks_desc">ಸಂಕ್ಷಿಪ್ತ ಎಂಜಿನಿಯರಿಂಗ್ ಕೈಪಿಡಿಗಳು ಮತ್ತು ಚೀಟ್ ಶೀಟ್‌ಗಳು</string>
+    <string name="category_apps">Applications</string>
+    <string name="category_apps_desc">ಕಲಿಯುವವರಿಗಾಗಿ ನಿರ್ಮಿಸಿದ ಓಪನ್-ಸೋರ್ಸ್ Android Apps</string>
+    <string name="items_count">%1$d ಅಂಶಗಳು</string>
+
+    <!-- Filters & States -->
+    <string name="filter_all">ಎಲ್ಲಾ</string>
+    <string name="filter_free">ಉಚಿತ</string>
+    <string name="filter_pro">Pro</string>
+    <string name="filter_kannada">ಕನ್ನಡ</string>
+    <string name="filter_english">English</string>
+    <string name="filter_beginner">ಆರಂಭಿಕ</string>
+    <string name="filter_intermediate">ಮಧ್ಯಮ</string>
+    <string name="filter_advanced">ಉನ್ನತ</string>
+    <string name="state_loading">ಸಂಪನ್ಮೂಲಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…</string>
+    <string name="state_empty_title">ಈ ಫಿಲ್ಟರ್‌ಗಳಿಗೆ ಯಾವುದೇ ಫಲಿತಾಂಶವಿಲ್ಲ</string>
+    <string name="state_empty_subtitle">ಫಿಲ್ಟರ್ ಅನ್ನು ಮರುಹೊಂದಿಸಿ ಅಥವಾ ಬೇರೆ ಪದದಿಂದ ಹುಡುಕಿ.</string>
+    <string name="state_error_title">ಸಂಪನ್ಮೂಲವನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ</string>
+    <string name="state_error_subtitle">ಕ್ಯಾಟಲಾಗ್ ಓದುವಾಗ ದೋಷ ಕಂಡುಬಂದಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="state_not_found_title">ಸಂಪನ್ಮೂಲ ಕಂಡುಬಂದಿಲ್ಲ</string>
+    <string name="state_not_found_subtitle">ಈ ಅಂಶವು ಕ್ಯಾಟಲಾಗ್‌ನಿಂದ ಸ್ಥಳಾಂತರಗೊಂಡಿರಬಹುದು ಅಥವಾ ತೆಗೆದುಹಾಕಲ್ಪಟ್ಟಿರಬಹುದು.</string>
+    <string name="action_reset_filters">ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ</string>
+    <string name="action_retry">ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ</string>
+    <string name="action_go_back">ಹಿಂದಕ್ಕೆ ಹೋಗಿ</string>
+
+    <!-- Content Detail -->
+    <string name="detail_overview">ಪರಿಚಯ</string>
+    <string name="detail_summary">ಸಾರಾಂಶ</string>
+    <string name="detail_highlights">ನೀವು ಕಲಿಯುವ ಪ್ರಮುಖ ಅಂಶಗಳು</string>
+    <string name="detail_specs">ತಾಂತ್ರಿಕ ವಿವರಗಳು</string>
+    <string name="detail_category">ವರ್ಗ</string>
+    <string name="detail_content_type">ಪ್ರಕಾರ</string>
+    <string name="detail_track">ಕಲಿಕಾ ವಿಭಾಗ</string>
+    <string name="detail_price">ಬೆಲೆ</string>
+    <string name="detail_author">ಲೇಖಕರು</string>
+    <string name="detail_published">ಪ್ರಕಟಣೆ</string>
+    <string name="detail_level">ಹಂತ</string>
+    <string name="detail_language">ಭಾಷೆ</string>
+    <string name="detail_format">ಸ್ವರೂಪ</string>
+    <string name="detail_access_status">ಪ್ರವೇಶ ಸ್ಥಿತಿ</string>
+    <string name="detail_open_link">ಸಂಪನ್ಮೂಲ ಲಿಂಕ್ ತೆರೆಯಿರಿ</string>
+    <string name="access_free_open">ಉಚಿತ • ಮುಕ್ತ ಪ್ರವೇಶ</string>
+    <string name="access_unlocked">ಗ್ರಂಥಾಲಯದಲ್ಲಿ ಲಭ್ಯ</string>
+    <string name="access_pro_preview">Pro ಆವೃತ್ತಿ • ₹%1$s</string>
+    <string name="detail_action_watch">ವೀಡಿಯೊ ನೋಡಿ</string>
+    <string name="detail_action_download">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ</string>
+    <string name="detail_action_downloaded">ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ</string>
+    <string name="detail_action_read_now">ಓದಲು ತೆರೆಯಿರಿ</string>
+    <string name="detail_action_get_app">ವಿವರ ನೋಡಿ</string>
+    <string name="detail_action_unlock">ಗ್ರಂಥಾಲಯಕ್ಕೆ ಸೇರಿಸಿ</string>
+    <string name="detail_action_owned">ಗ್ರಂಥಾಲಯದಲ್ಲಿದೆ</string>
+    <string name="detail_saved_badge">ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="detail_bookmarked_badge">ಬುಕ್‌ಮಾರ್ಕ್</string>
+    <string name="detail_free_label">ಉಚಿತ ಪ್ರವೇಶ</string>
+    <string name="detail_price_label">₹%1$s</string>
+    <string name="cd_remove_saved">ಉಳಿಸಿದವುಗಳಿಂದ ತೆಗೆದುಹಾಕಿ</string>
+    <string name="msg_added_to_library">ನಿಮ್ಮ ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯಕ್ಕೆ ಸೇರಿಸಲಾಗಿದೆ</string>
+    <string name="msg_downloaded">ಆಫ್‌ಲೈನ್ ಓದುವಿಕೆಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ</string>
+    <string name="msg_bookmarked">ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳಿಗೆ ಸೇರಿಸಲಾಗಿದೆ</string>
+    <string name="msg_unbookmarked">ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ</string>
+    <string name="msg_saved">ಉಳಿಸಿದ ಸಂಪನ್ಮೂಲಗಳಿಗೆ ಸೇರಿಸಲಾಗಿದೆ</string>
+    <string name="msg_unsaved">ಉಳಿಸಿದ ಸಂಪನ್ಮೂಲಗಳಿಂದ ತೆಗೆದುಹಾಕಲಾಗಿದೆ</string>
+    <string name="msg_link_opened">ಬಾಹ್ಯ ಲಿಂಕ್ ತೆರೆಯಲಾಗಿದೆ</string>
+    <string name="msg_no_browser">ಲಿಂಕ್ ತೆರೆಯಲು ಬ್ರೌಸರ್ ಲಭ್ಯವಿಲ್ಲ</string>
+
+    <!-- Digital Library -->
+    <string name="library_title">ಡಿಜಿಟಲ್ ಗ್ರಂಥಾಲಯ</string>
+    <string name="library_subtitle">ನಿಮ್ಮ ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು, ಉಳಿಸಿದ ಸಂಪನ್ಮೂಲಗಳು ಮತ್ತು ಓದುವ ಇತಿಹಾಸ.</string>
+    <string name="library_tab_purchases">ಖರೀದಿಗಳು</string>
+    <string name="library_tab_downloads">ಡೌನ್‌ಲೋಡ್‌ಗಳು</string>
+    <string name="library_tab_saved">ಉಳಿಸಿದವು</string>
+    <string name="library_tab_bookmarks">ಬುಕ್‌ಮಾರ್ಕ್</string>
+    <string name="library_tab_history">ಇತಿಹಾಸ</string>
+    <string name="library_empty_purchases">ಇನ್ನೂ ಯಾವುದೇ ಖರೀದಿಗಳಿಲ್ಲ. ಹೊಸ eBooks ಮತ್ತು Pro Tools ಅನ್ವೇಷಿಸಿ.</string>
+    <string name="library_empty_downloads">ಇನ್ನೂ ಯಾವುದೇ ಆಫ್‌ಲೈನ್ ಡೌನ್‌ಲೋಡ್‌ಗಳಿಲ್ಲ. ವಿವರ ಪುಟದಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
+    <string name="library_empty_saved">ಇನ್ನೂ ಯಾವುದೇ ಉಳಿಸಿದ ಸಂಪನ್ಮೂಲಗಳಿಲ್ಲ. ಉಳಿಸಿ ಬಟನ್ ಒತ್ತಿ ಇಲ್ಲಿ ಸಂಗ್ರಹಿಸಿ.</string>
+    <string name="library_empty_bookmarks">ಇನ್ನೂ ಯಾವುದೇ ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳಿಲ್ಲ. ಆಸಕ್ತಿದಾಯಕ ಲೇಖನಗಳನ್ನು ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿ.</string>
+    <string name="library_empty_history">ಓದುವ ಇತಿಹಾಸ ಖಾಲಿಯಾಗಿದೆ. ಯಾವುದೇ ಸಂಪನ್ಮೂಲವನ್ನು ತೆರೆದು ಪ್ರಾರಂಭಿಸಿ.</string>
+    <string name="library_action_explore">ಸಂಪನ್ಮೂಲ ನೋಡಿ</string>
+    <string name="library_clear_history">ಇತಿಹಾಸ ಅಳಿಸಿ</string>
+    <string name="library_progress_label">%1$d%% ಪೂರ್ಣಗೊಂಡಿದೆ</string>
+
+    <!-- Profile & Settings -->
+    <string name="profile_title">ಪ್ರೊಫೈಲ್</string>
+    <string name="profile_member_badge">PRO ಕಲಿಯುವವರು • ಕರ್ನಾಟಕ</string>
+    <string name="profile_stats_saved">ಉಳಿಸಿದವು</string>
+    <string name="profile_stats_downloads">ಡೌನ್‌ಲೋಡ್</string>
+    <string name="profile_stats_history">ಓದಿದ್ದು</string>
+    <string name="profile_section_preferences">ಆದ್ಯತೆಗಳು</string>
+    <string name="profile_section_account">ಗ್ರಂಥಾಲಯ ಮತ್ತು ಸೂಚನೆಗಳು</string>
+    <string name="profile_section_info">ಪ್ರಕಟಣೆ ಮತ್ತು ನಿಯಮಗಳು</string>
+    <string name="profile_language">ಭಾಷೆ</string>
+    <string name="profile_theme">ಥೀಮ್ ವಿನ್ಯಾಸ</string>
+    <string name="profile_my_purchases">ನನ್ನ ಖರೀದಿಗಳು</string>
+    <string name="profile_my_bookmarks">ನನ್ನ ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು</string>
+    <string name="profile_notifications">ಸೂಚನೆಗಳು</string>
+    <string name="profile_support">ಸಹಾಯ ಮತ್ತು ಬೆಂಬಲ</string>
+    <string name="profile_about">HackBitsKannada ಕುರಿತು</string>
+    <string name="profile_privacy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
+    <string name="profile_terms">ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು</string>
+    <string name="profile_all_settings">ಎಲ್ಲಾ ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+
+    <!-- Language & Theme Options -->
+    <string name="lang_english">English</string>
+    <string name="lang_kannada">ಕನ್ನಡ (Kannada)</string>
+    <string name="theme_system">ಸಿಸ್ಟಮ್ ಡೀಫಾಲ್ಟ್</string>
+    <string name="theme_light">ಬೆಚ್ಚಗಿನ ಐವರಿ (Light)</string>
+    <string name="theme_dark">ಚಾರ್ಕೋಲ್ (Dark)</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="settings_notifications_new_releases">ಹೊಸ ಪಾಠಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು</string>
+    <string name="settings_notifications_new_releases_desc">ಹೊಸ ಕನ್ನಡ ಟೆಕ್ ವೀಡಿಯೊ ಅಥವಾ ಮಾರ್ಗದರ್ಶಿ ಪ್ರಕಟವಾದಾಗ ತಿಳಿಸಿ</string>
+    <string name="settings_notifications_security">ಸೆಕ್ಯುರಿಟಿ ಎಚ್ಚರಿಕೆಗಳು</string>
+    <string name="settings_notifications_security_desc">ವಾರದ ಪ್ರಮುಖ CVE ಸಾರಾಂಶಗಳು ಮತ್ತು Tool ನವೀಕರಣಗಳು</string>
+    <string name="settings_offline_wifi_only">Wi‑Fi ಮೂಲಕ ಮಾತ್ರ ಡೌನ್‌ಲೋಡ್</string>
+    <string name="settings_offline_wifi_only_desc">ದೊಡ್ಡ eBooks ಮತ್ತು APKಗಳಿಗೆ ಮೊಬೈಲ್ ಡೇಟಾ ಉಳಿಸಿ</string>
+    <string name="settings_backend_status">ಸಿಂಕ್ ವಿನ್ಯಾಸ</string>
+    <string name="settings_backend_status_desc">ಸ್ಥಳೀಯ ಆಫ್‌ಲೈನ್ ಕ್ಯಾಟಲಾಗ್ ಸಕ್ರಿಯ • Supabase ಸಿಂಕ್ ಇಂಟರ್ಫೇಸ್ ಸಿದ್ಧವಾಗಿದೆ</string>
+
+    <!-- Notifications Sheet -->
+    <string name="notifications_title">ಸಂಪಾದಕೀಯ ಸೂಚನೆಗಳು</string>
+    <string name="notifications_mark_read">ಎಲ್ಲಾ ಓದಿದ್ದೇನೆ</string>
+    <string name="notifications_empty">ಎಲ್ಲಾ ಸೂಚನೆಗಳನ್ನು ಓದಲಾಗಿದೆ.</string>
+
+    <!-- Info Documents -->
+    <string name="doc_about_title">HackBitsKannada ಕುರಿತು</string>
+    <string name="doc_about_body">HackBitsKannada ವಿದ್ಯಾರ್ಥಿಗಳು, ಸಾಫ್ಟ್‌ವೇರ್ ಎಂಜಿನಿಯರ್‌ಗಳು, Android ಡೆವಲಪರ್‌ಗಳು ಮತ್ತು ಸೈಬರ್‌ಸೆಕ್ಯುರಿಟಿ ಕಲಿಯುವವರಿಗಾಗಿ ನಿರ್ಮಿಸಿದ ಸ್ವತಂತ್ರ ತಂತ್ರಜ್ಞಾನ ಪ್ರಕಟಣೆ ಮತ್ತು ಡಿಜಿಟಲ್ ಸಂಪನ್ಮೂಲ ವೇದಿಕೆಯಾಗಿದೆ.\n\nಸಂಕೀರ್ಣ ಸಿಸ್ಟಮ್ಸ್ ಎಂಜಿನಿಯರಿಂಗ್, ಮೊಬೈಲ್ ಆರ್ಕಿಟೆಕ್ಚರ್ ಮತ್ತು ಎಥಿಕಲ್ ಸೆಕ್ಯುರಿಟಿ ಅಭ್ಯಾಸಗಳನ್ನು ಸರಳ ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ತಲುಪಿಸುವುದು ನಮ್ಮ ಗುರಿಯಾಗಿದೆ.\n\nಆವೃತ್ತಿ: 1.0 (ಮೊದಲ ಮೈಲಿಗಲ್ಲು)\nತಂತ್ರಜ್ಞಾನ: Native Kotlin, Jetpack Compose ಮತ್ತು Material 3.</string>
+    <string name="doc_support_title">ಕಲಿಯುವವರ ಸಹಾಯ ಕೇಂದ್ರ</string>
+    <string name="doc_support_body">eBook ಡೌನ್‌ಲೋಡ್, Tool ಸ್ಕ್ರಿಪ್ಟ್ ಅಥವಾ Android ಪ್ರಾಜೆಕ್ಟ್ ಕುರಿತು ಸಹಾಯ ಬೇಕೇ?\n\n• ಇಮೇಲ್: support@hackbitskannada.in\n• ಸಮುದಾಯ: t.me/hackbitskannada\n• GitHub: github.com/hackbitskannada\n\nಸಹಾಯ ಸಮಯ: ಸೋಮವಾರ – ಶನಿವಾರ, ಬೆಳಿಗ್ಗೆ 10:00 ರಿಂದ ಸಂಜೆ 6:00 IST.</string>
+    <string name="doc_privacy_title">ಗೌಪ್ಯತಾ ನೀತಿ</string>
+    <string name="doc_privacy_body">HackBitsKannada ಕಲಿಯುವವರ ಗೌಪ್ಯತೆಗೆ ಮೊದಲ ಆದ್ಯತೆ ನೀಡುತ್ತದೆ.\n\n1. ಸ್ಥಳೀಯ ಸಂಗ್ರಹಣೆ: ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ನಿಮ್ಮ ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳು, ಓದುವ ಇತಿಹಾಸ, ಭಾಷೆ ಮತ್ತು ಥೀಮ್ ಆಯ್ಕೆಗಳು Android DataStore ಮೂಲಕ ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿಯೇ ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ.\n\n2. ಅನಗತ್ಯ ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ: ಈ ಆ್ಯಪ್ ಯಾವುದೇ ಹಿನ್ನೆಲೆ ಜಾಹೀರಾತು ಟ್ರ್ಯಾಕಿಂಗ್ ಅಥವಾ ಅನಗತ್ಯ ಅನುಮತಿಗಳನ್ನು ಬಳಸುವುದಿಲ್ಲ.\n\n3. ಮುಂದಿನ ಕ್ಲೌಡ್ ಸಿಂಕ್: ಭವಿಷ್ಯದಲ್ಲಿ Supabase ಸಿಂಕ್ ಸೇರಿಸಿದಾಗ, ಅದು ಸಂಪೂರ್ಣವಾಗಿ ಐಚ್ಛಿಕ ಮತ್ತು ಸುರಕ್ಷಿತವಾಗಿರುತ್ತದೆ.</string>
+    <string name="doc_terms_title">ನಿಯಮಗಳು ಮತ್ತು ಷರತ್ತುಗಳು</string>
+    <string name="doc_terms_body">HackBitsKannada ಬಳಸುವ ಮೂಲಕ, ಇಲ್ಲಿನ ಎಲ್ಲಾ ಸೆಕ್ಯುರಿಟಿ Tools, ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು ಮತ್ತು ಪಾಠಗಳನ್ನು ಕೇವಲ ಅಧಿಕೃತ ಕಲಿಕೆ, ರಕ್ಷಣಾತ್ಮಕ ಪರೀಕ್ಷೆ ಮತ್ತು ವೈಯಕ್ತಿಕ ಕೌಶಲ್ಯ ವೃದ್ಧಿಗಾಗಿ ಮಾತ್ರ ಬಳಸಲು ನೀವು ಒಪ್ಪುತ್ತೀರಿ.\n\n1. ಜವಾಬ್ದಾರಿಯುತ ಬಳಕೆ: ಅನುಮತಿ ಇಲ್ಲದ ಯಾವುದೇ ಸಿಸ್ಟಮ್ ಮೇಲೆ ಸೆಕ್ಯುರಿಟಿ ಉಪಕರಣಗಳನ್ನು ಬಳಸಬಾರದು.\n\n2. ಡಿಜಿಟಲ್ ಸಂಪನ್ಮೂಲಗಳು: eBooks ಮತ್ತು ಟೆಂಪ್ಲೇಟ್‌ಗಳು ವೈಯಕ್ತಿಕ ಶೈಕ್ಷಣಿಕ ಬಳಕೆಗೆ ಮಾತ್ರ ಸೀಮಿತವಾಗಿವೆ.\n\n3. ಓಪನ್ ಸೋರ್ಸ್: ಸಹಾಯಕ Android ಆ್ಯಪ್‌ಗಳು ಮತ್ತು CLI ಸ್ಕ್ರಿಪ್ಟ್‌ಗಳು ತಮ್ಮದೇ ಆದ ರೆಪೊಸಿಟರಿ ಪರವಾನಗಿಗಳನ್ನು ಹೊಂದಿರುತ್ತವೆ.</string>
+    <string name="action_close">ಮುಚ್ಚಿ</string>
+    <string name="action_open_email">ಸಂಪರ್ಕಿಸಿ</string>
+
+    <!-- Supabase Auth & Sync -->
+    <string name="auth_guest_name">ಓದುಗರೇ</string>
+    <string name="auth_guest_badge">ಅತಿಥಿ ಓದುಗರು • ಸಿಂಕ್ ಮಾಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="auth_card_title_signin">HackBitsKannada ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="auth_card_title_signup">ಹೊಸ ಖಾತೆ ರಚಿಸಿ</string>
+    <string name="auth_card_subtitle">Supabase ಮೂಲಕ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಸಿಂಕ್ ಮಾಡಿ.</string>
+    <string name="auth_field_full_name">ಪೂರ್ಣ ಹೆಸರು</string>
+    <string name="auth_field_email">ಇಮೇಲ್ ವಿಳಾಸ</string>
+    <string name="auth_field_password">ಪಾಸ್‌ವರ್ಡ್ (ಕನಿಷ್ಠ 6 ಅಕ್ಷರ)</string>
+    <string name="auth_action_signin">ಸೈನ್ ಇನ್</string>
+    <string name="auth_action_signup">ನೋಂದಣಿ ಮಾಡಿ</string>
+    <string name="auth_action_signout">ಸೈನ್ ಔಟ್</string>
+    <string name="auth_switch_to_signup">ಹೊಸಬರೇ? ಹೊಸ ಖಾತೆ ರಚಿಸಿ</string>
+    <string name="auth_switch_to_signin">ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ? ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+    <string name="auth_msg_signed_in">ಯಶಸ್ವಿಯಾಗಿ ಸೈನ್ ಇನ್ ಆಗಿದೆ</string>
+    <string name="auth_msg_signed_out">ಸೈನ್ ಔಟ್ ಆಗಿದೆ</string>
+    <string name="auth_msg_check_email">ಖಾತೆ ರಚಿಸಲಾಗಿದೆ! ಸೈನ್ ಇನ್ ಮಾಡುವ ಮೊದಲು %1$s ಇಮೇಲ್ ದೃಢೀಕರಣ ಲಿಂಕ್ ಪರಿಶೀಲಿಸಿ.</string>
+    <string name="auth_required_bookmarks">ಬುಕ್‌ಮಾರ್ಕ್‌ಗಳನ್ನು ಉಳಿಸಲು ಮತ್ತು ಸಿಂಕ್ ಮಾಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.</string>
+    <string name="auth_edit_profile">ಪ್ರೊಫೈಲ್ ತಿದ್ದುಪಡಿ</string>
+    <string name="auth_save_profile">ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ</string>
+    <string name="auth_field_handle">ಹ್ಯಾಂಡಲ್ (@username)</string>
+    <string name="auth_field_bio">ಕಿರು ಪರಿಚಯ</string>
+    <string name="auth_profile_updated">ಪ್ರೊಫೈಲ್ Supabase ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="auth_err_invalid_email">ದಯವಿಟ್ಟು ಮಾನ್ಯವಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.</string>
+    <string name="auth_err_password_short">ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 6 ಅಕ್ಷರಗಳಿರಬೇಕು.</string>
+    <string name="auth_err_fullname_empty">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಪೂರ್ಣ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.</string>
+    <string name="auth_err_handle_spaces">ಹ್ಯಾಂಡಲ್‌ನಲ್ಲಿ ಖಾಲಿ ಜಾಗ (space) ಇರಬಾರದು.</string>
+    <string name="profile_stats_bookmarks">ಬುಕ್‌ಮಾರ್ಕ್</string>
+    <string name="library_loading_bookmarks">ನಿಮ್ಮ ಗ್ರಂಥಾಲಯವನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…</string>
+
+    <!-- Offline & Supabase Backend States -->
+    <string name="state_offline_title">ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ</string>
+    <string name="state_offline_subtitle">ಪ್ರಕಟಿತ ಸಂಪನ್ಮೂಲಗಳನ್ನು ಪಡೆಯಲು ಮತ್ತು ಬುಕ್‌ಮಾರ್ಕ್ ಸಿಂಕ್ ಮಾಡಲು ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕಿಸಿ.</string>
+    <string name="state_offline_banner">ಆಫ್‌ಲೈನ್ ಮೋಡ್ • ಕ್ಯಾಶ್ ಮಾಡಿದ ಕ್ಯಾಟಲಾಗ್ ತೋರಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="state_not_configured_title">Supabase ಸಂರಚನೆ ಅಗತ್ಯವಿದೆ</string>
+    <string name="state_not_configured_subtitle">ಲೈವ್ ವರ್ಗಗಳು, ಸಂಪನ್ಮೂಲಗಳು ಮತ್ತು ಲಾಗಿನ್ ಸಕ್ರಿಯಗೊಳಿಸಲು SupabaseConfig.kt ನಲ್ಲಿ PROJECT_URL ಮತ್ತು PUBLISHABLE_KEY ಸೇರಿಸಿ.</string>
+    <string name="state_empty_published_title">ಇನ್ನೂ ಯಾವುದೇ ಸಂಪನ್ಮೂಲ ಪ್ರಕಟವಾಗಿಲ್ಲ</string>
+    <string name="state_empty_published_subtitle">Supabase ನಲ್ಲಿ ಪ್ರಕಟಿತ ಮಾರ್ಗದರ್ಶಿಗಳು, ಟೂಲ್‌ಗಳು ಮತ್ತು ವೀಡಿಯೊಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="state_categories_empty_title">ಇನ್ನೂ ಯಾವುದೇ ವರ್ಗ ಪ್ರಕಟವಾಗಿಲ್ಲ</string>
+    <string name="state_categories_empty_subtitle">Supabase ನಲ್ಲಿ ಪ್ರಕಟಿಸಿದ ವರ್ಗಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.</string>
+    <string name="state_categories_error_subtitle">Supabase ನಿಂದ ವರ್ಗಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="settings_backend_configured">Supabase PostgreSQL, Auth ಮತ್ತು Storage ಸಂಪರ್ಕಿತವಾಗಿದೆ</string>
+    <string name="settings_backend_unconfigured">SupabaseConfig.kt ನಲ್ಲಿ Supabase PUBLISHABLE_KEY ಬಾಕಿ ಇದೆ</string>
+    <string name="msg_offline_action">ನೀವು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿದ್ದೀರಿ. ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="msg_supabase_not_configured">ಮೊದಲು SupabaseConfig.kt ನಲ್ಲಿ PROJECT_URL ಮತ್ತು PUBLISHABLE_KEY ಸೇರಿಸಿ.</string>
+</resources>

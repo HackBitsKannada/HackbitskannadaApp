@@ -1,0 +1,6 @@
+{
+  "name": "HackBitsKannada",
+  "description": "Technology education publication and digital resource platform in Kannada and English for developers, students, and cybersecurity learners.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

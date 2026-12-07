@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="warm_ivory">#FFF6F3EC</color>
+    <color name="deep_charcoal">#FF252522</color>
+    <color name="vermilion">#FFD94A35</color>
+    <color name="muted_teal">#FF547C78</color>
+    <color name="soft_stone">#FFEAE6DC</color>
+    <color name="dark_charcoal">#FF20211F</color>
+    <color name="soft_coral">#FFE87965</color>
+</resources>
