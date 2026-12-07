@@ -151,6 +151,7 @@ class SupabaseProfileRepositoryImpl(
                     roleLabelKn = profileFlow.value?.roleLabelKn.orEmpty(),
                     bioEn = bioEn.trim(),
                     bioKn = bioKn.trim(),
+                    role = profileFlow.value?.role ?: "learner",
                 )
             profileFlow.value = updated
             errorFlow.value = null

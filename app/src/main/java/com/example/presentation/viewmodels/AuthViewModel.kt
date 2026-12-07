@@ -7,6 +7,7 @@ import com.example.domain.models.BackendFailure
 import com.example.domain.repositories.AuthRepository
 import com.example.domain.repositories.BookmarkRepository
 import com.example.domain.repositories.ProfileRepository
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -25,10 +26,29 @@ sealed interface AuthScreenError {
     data class Remote(val message: String) : AuthScreenError
 }
 
+enum class SubmitVisualState {
+    IDLE,
+    LOADING,
+    SUCCESS,
+    ERROR,
+}
+
+data class PasswordStrengthResult(
+    val hasMinLength: Boolean,
+    val hasUppercase: Boolean,
+    val hasDigit: Boolean,
+    val hasSymbol: Boolean,
+) {
+    val score: Int
+        get() = listOf(hasMinLength, hasUppercase, hasDigit, hasSymbol).count { it }
+}
+
 data class AuthUiState(
     val isSupabaseConfigured: Boolean = false,
     val redirectToAdmin: Boolean = false,
     val isBusy: Boolean = false,
+    val submitState: SubmitVisualState = SubmitVisualState.IDLE,
+    val validationShakeKey: Int = 0,
     val rememberSession: Boolean = true,
     val formError: AuthScreenError? = null,
     val confirmationNoticeEmail: String? = null,
@@ -54,6 +74,7 @@ class AuthViewModel(
     private val authRepository: AuthRepository,
     private val profileRepository: ProfileRepository,
     private val bookmarkRepository: BookmarkRepository,
+    private val successHoldMs: Long = DEFAULT_SUCCESS_HOLD_MS,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -72,18 +93,23 @@ class AuthViewModel(
     }
 
     fun clearError() {
-        _uiState.update { it.copy(formError = null) }
+        _uiState.update {
+            it.copy(
+                formError = null,
+                submitState = if (it.submitState == SubmitVisualState.ERROR) SubmitVisualState.IDLE else it.submitState,
+            )
+        }
     }
 
     fun signIn(email: String, password: String) {
-        if (_uiState.value.isBusy) return
+        if (_uiState.value.isBusy || _uiState.value.submitState == SubmitVisualState.SUCCESS) return
         val cleanEmail = email.trim()
-        if (!EMAIL_REGEX.matches(cleanEmail)) {
-            _uiState.update { it.copy(formError = AuthScreenError.InvalidEmail) }
+        if (!isValidEmail(cleanEmail)) {
+            triggerValidationError(AuthScreenError.InvalidEmail)
             return
         }
         if (password.length < MIN_PASSWORD_LENGTH) {
-            _uiState.update { it.copy(formError = AuthScreenError.ShortPassword) }
+            triggerValidationError(AuthScreenError.ShortPassword)
             return
         }
 
@@ -93,6 +119,7 @@ class AuthViewModel(
             _uiState.update {
                 it.copy(
                     isBusy = true,
+                    submitState = SubmitVisualState.LOADING,
                     formError = null,
                     confirmationNoticeEmail = null,
                 )
@@ -104,13 +131,20 @@ class AuthViewModel(
             ).fold(
                 onSuccess = {
                     val profile = profileRepository.refreshProfile().getOrNull()
-                    bookmarkRepository.syncBookmarks()
+                    runCatching { bookmarkRepository.syncBookmarks() }
                     val isAdmin = profile?.isAdmin == true
-                    _uiState.update { it.copy(isBusy = false) }
+                    _uiState.update {
+                        it.copy(
+                            isBusy = false,
+                            submitState = SubmitVisualState.SUCCESS,
+                        )
+                    }
+                    if (successHoldMs > 0L) {
+                        delay(successHoldMs)
+                    }
                     _events.emit(AuthEvent.SignedIn(isAdmin = isAdmin, redirectToAdmin = redirectToAdmin))
                 },
                 onFailure = { failure ->
-                    _uiState.update { it.copy(isBusy = false) }
                     handleFailure(failure)
                 },
             )
@@ -123,23 +157,23 @@ class AuthViewModel(
         password: String,
         confirmPassword: String,
     ) {
-        if (_uiState.value.isBusy) return
+        if (_uiState.value.isBusy || _uiState.value.submitState == SubmitVisualState.SUCCESS) return
         val cleanName = fullName.trim()
         val cleanEmail = email.trim()
         if (cleanName.isEmpty()) {
-            _uiState.update { it.copy(formError = AuthScreenError.EmptyFullName) }
+            triggerValidationError(AuthScreenError.EmptyFullName)
             return
         }
-        if (!EMAIL_REGEX.matches(cleanEmail)) {
-            _uiState.update { it.copy(formError = AuthScreenError.InvalidEmail) }
+        if (!isValidEmail(cleanEmail)) {
+            triggerValidationError(AuthScreenError.InvalidEmail)
             return
         }
         if (password.length < MIN_PASSWORD_LENGTH) {
-            _uiState.update { it.copy(formError = AuthScreenError.ShortPassword) }
+            triggerValidationError(AuthScreenError.ShortPassword)
             return
         }
         if (password != confirmPassword) {
-            _uiState.update { it.copy(formError = AuthScreenError.PasswordsDoNotMatch) }
+            triggerValidationError(AuthScreenError.PasswordsDoNotMatch)
             return
         }
 
@@ -148,6 +182,7 @@ class AuthViewModel(
             _uiState.update {
                 it.copy(
                     isBusy = true,
+                    submitState = SubmitVisualState.LOADING,
                     formError = null,
                     confirmationNoticeEmail = null,
                 )
@@ -162,20 +197,28 @@ class AuthViewModel(
                         _uiState.update {
                             it.copy(
                                 isBusy = false,
+                                submitState = SubmitVisualState.SUCCESS,
                                 confirmationNoticeEmail = result.email,
                             )
                         }
                         _events.emit(AuthEvent.CheckConfirmationEmail(result.email))
                     } else {
                         val profile = profileRepository.refreshProfile().getOrNull()
-                        bookmarkRepository.syncBookmarks()
+                        runCatching { bookmarkRepository.syncBookmarks() }
                         val isAdmin = profile?.isAdmin == true
-                        _uiState.update { it.copy(isBusy = false) }
+                        _uiState.update {
+                            it.copy(
+                                isBusy = false,
+                                submitState = SubmitVisualState.SUCCESS,
+                            )
+                        }
+                        if (successHoldMs > 0L) {
+                            delay(successHoldMs)
+                        }
                         _events.emit(AuthEvent.SignedIn(isAdmin = isAdmin, redirectToAdmin = redirectToAdmin))
                     }
                 },
                 onFailure = { failure ->
-                    _uiState.update { it.copy(isBusy = false) }
                     handleFailure(failure)
                 },
             )
@@ -185,8 +228,8 @@ class AuthViewModel(
     fun sendPasswordReset(email: String) {
         if (_uiState.value.isBusy) return
         val cleanEmail = email.trim()
-        if (!EMAIL_REGEX.matches(cleanEmail)) {
-            _uiState.update { it.copy(formError = AuthScreenError.InvalidEmail) }
+        if (!isValidEmail(cleanEmail)) {
+            triggerValidationError(AuthScreenError.InvalidEmail)
             return
         }
 
@@ -194,6 +237,7 @@ class AuthViewModel(
             _uiState.update {
                 it.copy(
                     isBusy = true,
+                    submitState = SubmitVisualState.LOADING,
                     formError = null,
                     passwordResetSentEmail = null,
                 )
@@ -203,15 +247,25 @@ class AuthViewModel(
                     _uiState.update {
                         it.copy(
                             isBusy = false,
+                            submitState = SubmitVisualState.SUCCESS,
                             passwordResetSentEmail = cleanEmail,
                         )
                     }
                     _events.emit(AuthEvent.PasswordResetSent(cleanEmail))
                 },
                 onFailure = { failure ->
-                    _uiState.update { it.copy(isBusy = false) }
                     handleFailure(failure)
                 },
+            )
+        }
+    }
+
+    private fun triggerValidationError(error: AuthScreenError) {
+        _uiState.update {
+            it.copy(
+                formError = error,
+                submitState = SubmitVisualState.ERROR,
+                validationShakeKey = it.validationShakeKey + 1,
             )
         }
     }
@@ -219,24 +273,55 @@ class AuthViewModel(
     private suspend fun handleFailure(error: Throwable) {
         when (error) {
             BackendFailure.Offline -> {
-                _uiState.update { it.copy(formError = AuthScreenError.Offline) }
+                _uiState.update {
+                    it.copy(
+                        isBusy = false,
+                        submitState = SubmitVisualState.ERROR,
+                        validationShakeKey = it.validationShakeKey + 1,
+                        formError = AuthScreenError.Offline,
+                    )
+                }
                 _events.emit(AuthEvent.Offline)
             }
             BackendFailure.NotConfigured -> {
-                _uiState.update { it.copy(formError = AuthScreenError.NotConfigured) }
+                _uiState.update {
+                    it.copy(
+                        isBusy = false,
+                        submitState = SubmitVisualState.ERROR,
+                        validationShakeKey = it.validationShakeKey + 1,
+                        formError = AuthScreenError.NotConfigured,
+                    )
+                }
                 _events.emit(AuthEvent.NotConfigured)
             }
             else -> {
                 val message = error.localizedMessage ?: "Authentication failed. Please try again."
-                _uiState.update { it.copy(formError = AuthScreenError.Remote(message)) }
+                _uiState.update {
+                    it.copy(
+                        isBusy = false,
+                        submitState = SubmitVisualState.ERROR,
+                        validationShakeKey = it.validationShakeKey + 1,
+                        formError = AuthScreenError.Remote(message),
+                    )
+                }
                 _events.emit(AuthEvent.Error(message))
             }
         }
     }
 
-    private companion object {
+    companion object {
         const val MIN_PASSWORD_LENGTH = 6
+        const val DEFAULT_SUCCESS_HOLD_MS = 650L
         val EMAIL_REGEX = Regex("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
+
+        fun isValidEmail(email: String): Boolean = EMAIL_REGEX.matches(email.trim())
+
+        fun evaluatePasswordStrength(password: String): PasswordStrengthResult = PasswordStrengthResult(
+            hasMinLength = password.length >= 8,
+            hasUppercase = password.any { it.isUpperCase() },
+            hasDigit = password.any { it.isDigit() },
+            hasSymbol = password.any { !it.isLetterOrDigit() },
+        )
     }
 
     class Factory(

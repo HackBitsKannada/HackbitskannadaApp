@@ -1,5 +1,10 @@
 package com.example.presentation.navigation
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
@@ -18,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -85,6 +91,7 @@ fun HackBitsNavHost(
     val snackbarHostState = remember { SnackbarHostState() }
     val coroutineScope = rememberCoroutineScope()
     var showNotificationsSheet by remember { mutableStateOf(false) }
+    var hasPlayedAuthIntro by rememberSaveable { mutableStateOf(false) }
     val signInActionLabel = stringResource(R.string.auth_action_signin)
     val msgSignedIn = stringResource(R.string.auth_msg_signed_in)
     val msgLearnerNotice = stringResource(R.string.auth_admin_role_learner_notice)
@@ -153,7 +160,12 @@ fun HackBitsNavHost(
             } else {
                 showMessage(msgSignedIn)
             }
-            navController.popBackStack(authRootRoute, inclusive = true)
+            navController.navigate(AppRoutes.HOME) {
+                popUpTo(navController.graph.findStartDestination().id) {
+                    inclusive = false
+                }
+                launchSingleTop = true
+            }
         }
     }
 
@@ -190,7 +202,13 @@ fun HackBitsNavHost(
                         navController = navController,
                         startDestination = AppRoutes.HOME,
                     ) {
-                        composable(AppRoutes.HOME) {
+                        composable(
+                            route = AppRoutes.HOME,
+                            enterTransition = {
+                                fadeIn(tween(260)) + scaleIn(initialScale = 0.98f, animationSpec = tween(260))
+                            },
+                            exitTransition = { fadeOut(tween(180)) },
+                        ) {
                             val homeViewModel: HomeViewModel = viewModel(
                                 factory = HomeViewModel.Factory(
                                     contentRepository = container.contentRepository,
@@ -393,6 +411,37 @@ fun HackBitsNavHost(
                                     defaultValue = null
                                 },
                             ),
+                            enterTransition = {
+                                if (initialState.destination.route?.startsWith(AppRoutes.REGISTER_BASE) == true) {
+                                    slideIntoContainer(
+                                        AnimatedContentTransitionScope.SlideDirection.Right,
+                                        tween(320),
+                                    ) + fadeIn(tween(280))
+                                } else {
+                                    fadeIn(tween(280)) + scaleIn(initialScale = 0.97f, animationSpec = tween(280))
+                                }
+                            },
+                            exitTransition = {
+                                if (targetState.destination.route?.startsWith(AppRoutes.REGISTER_BASE) == true ||
+                                    targetState.destination.route == AppRoutes.FORGOT_PASSWORD
+                                ) {
+                                    slideOutOfContainer(
+                                        AnimatedContentTransitionScope.SlideDirection.Left,
+                                        tween(300),
+                                    ) + fadeOut(tween(220))
+                                } else {
+                                    fadeOut(tween(220))
+                                }
+                            },
+                            popEnterTransition = {
+                                slideIntoContainer(
+                                    AnimatedContentTransitionScope.SlideDirection.Right,
+                                    tween(320),
+                                ) + fadeIn(tween(260))
+                            },
+                            popExitTransition = {
+                                fadeOut(tween(220))
+                            },
                         ) { backStackEntry ->
                             val redirectTo = backStackEntry.arguments?.getString(AppRoutes.LOGIN_REDIRECT_ARG)
                             val authViewModel: AuthViewModel = viewModel(
@@ -406,14 +455,20 @@ fun HackBitsNavHost(
                             )
                             LoginScreen(
                                 viewModel = authViewModel,
+                                isKannada = isKannada,
+                                showIntro = !hasPlayedAuthIntro,
+                                onIntroFinished = { hasPlayedAuthIntro = true },
+                                onSelectLanguage = settingsViewModel::setLanguage,
                                 onBack = { navController.popBackStack() },
                                 onSignedIn = ::handleAuthCompleted,
                                 onNavigateRegister = {
+                                    hasPlayedAuthIntro = true
                                     navController.navigate(AppRoutes.register(redirectTo)) {
                                         launchSingleTop = true
                                     }
                                 },
                                 onNavigateForgotPassword = {
+                                    hasPlayedAuthIntro = true
                                     navController.navigate(AppRoutes.FORGOT_PASSWORD) {
                                         launchSingleTop = true
                                     }
@@ -431,6 +486,24 @@ fun HackBitsNavHost(
                                     defaultValue = null
                                 },
                             ),
+                            enterTransition = {
+                                slideIntoContainer(
+                                    AnimatedContentTransitionScope.SlideDirection.Left,
+                                    tween(320),
+                                ) + fadeIn(tween(280))
+                            },
+                            exitTransition = {
+                                fadeOut(tween(220))
+                            },
+                            popEnterTransition = {
+                                fadeIn(tween(240))
+                            },
+                            popExitTransition = {
+                                slideOutOfContainer(
+                                    AnimatedContentTransitionScope.SlideDirection.Right,
+                                    tween(320),
+                                ) + fadeOut(tween(240))
+                            },
                         ) { backStackEntry ->
                             val redirectTo = backStackEntry.arguments?.getString(AppRoutes.LOGIN_REDIRECT_ARG)
                             val authViewModel: AuthViewModel = viewModel(
@@ -458,7 +531,21 @@ fun HackBitsNavHost(
                             )
                         }
 
-                        composable(AppRoutes.FORGOT_PASSWORD) {
+                        composable(
+                            route = AppRoutes.FORGOT_PASSWORD,
+                            enterTransition = {
+                                slideIntoContainer(
+                                    AnimatedContentTransitionScope.SlideDirection.Left,
+                                    tween(300),
+                                ) + fadeIn(tween(260))
+                            },
+                            popExitTransition = {
+                                slideOutOfContainer(
+                                    AnimatedContentTransitionScope.SlideDirection.Right,
+                                    tween(300),
+                                ) + fadeOut(tween(220))
+                            },
+                        ) {
                             val authViewModel: AuthViewModel = viewModel(
                                 factory = AuthViewModel.Factory(
                                     isSupabaseConfigured = container.supabaseConfig.isConfigured,
@@ -475,7 +562,13 @@ fun HackBitsNavHost(
                             )
                         }
 
-                        composable(AppRoutes.ADMIN_DASHBOARD) {
+                        composable(
+                            route = AppRoutes.ADMIN_DASHBOARD,
+                            enterTransition = {
+                                fadeIn(tween(280)) + scaleIn(initialScale = 0.97f, animationSpec = tween(280))
+                            },
+                            exitTransition = { fadeOut(tween(200)) },
+                        ) {
                             LaunchedEffect(authSession.isAuthenticated) {
                                 if (!authSession.isAuthenticated) {
                                     navController.navigate(AppRoutes.login(AppRoutes.ADMIN_REDIRECT)) {

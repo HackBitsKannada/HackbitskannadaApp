@@ -342,4 +342,32 @@
     <string name="auth_admin_role_learner_notice">ಕಲಿಯುವವರಾಗಿ ಸೈನ್ ಇನ್ ಆಗಿದೆ. ಆಡಳಿತ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಪ್ರವೇಶಿಸಲು Supabase ನಲ್ಲಿ ನಿರ್ವಾಹಕ ಪಾತ್ರ ಅಗತ್ಯವಿದೆ.</string>
     <string name="auth_profile_admin_signin_title">ಆಡಳಿತ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</string>
     <string name="auth_profile_admin_signin_subtitle">ಸಂಪನ್ಮೂಲಗಳನ್ನು ನಿರ್ವಹಿಸಲು ನಿರ್ವಾಹಕರಾಗಿ ಸೈನ್ ಇನ್ ಮಾಡಿ</string>
+
+    <!-- Phase 3: Premium Animated Login Experience -->
+    <string name="auth_intro_brand_hackbits">HACKBITS</string>
+    <string name="auth_intro_brand_kannada">KANNADA</string>
+    <string name="auth_intro_tagline">ನಿಮ್ಮ ಮುಂದಿನ ಆಲೋಚನೆ ಇಲ್ಲಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ.</string>
+    <string name="auth_intro_skip">ಬಿಟ್ಟುಬಿಡಿ</string>
+    <string name="auth_login_creator_heading">ಮರಳಿ ಸ್ವಾಗತ, ಸೃಷ್ಟಿಕರ್ತ.</string>
+    <string name="auth_login_creator_subtitle">ನಿಮ್ಮ ತಂತ್ರಜ್ಞಾನ ಪ್ರಯಾಣ ಇಲ್ಲಿಂದ ಮುಂದುವರಿಯುತ್ತದೆ.</string>
+    <string name="auth_login_supporting_motto">ತಂತ್ರಜ್ಞಾನ ಕಲಿಯಿರಿ. ಟೂಲ್‌ಗಳನ್ನು ಅನ್ವೇಷಿಸಿ. ಅಸಾಧಾರಣವಾದದ್ದನ್ನು ನಿರ್ಮಿಸಿ.</string>
+    <string name="auth_btn_signing_in">ಸೈನ್ ಇನ್ ಆಗುತ್ತಿದೆ…</string>
+    <string name="auth_btn_access_granted">ಪ್ರವೇಶ ಅನುಮತಿಸಲಾಗಿದೆ</string>
+    <string name="auth_btn_creating_account">ಖಾತೆ ರಚಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="auth_btn_account_created">ಖಾತೆ ರಚಿಸಲಾಗಿದೆ</string>
+    <string name="auth_btn_sending_reset">ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="auth_btn_reset_sent">ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ಕಳುಹಿಸಲಾಗಿದೆ</string>
+    <string name="auth_password_strength_label">ಪಾಸ್‌ವರ್ಡ್ ಬಲ</string>
+    <string name="auth_strength_weak">ದುರ್ಬಲ</string>
+    <string name="auth_strength_fair">ಸಾಧಾರಣ</string>
+    <string name="auth_strength_strong">ಬಲವಾದ</string>
+    <string name="auth_strength_fortress">ಅತ್ಯಂತ ಸುರಕ್ಷಿತ</string>
+    <string name="auth_rule_min_length">8+ ಅಕ್ಷರಗಳು</string>
+    <string name="auth_rule_uppercase">ದೊಡ್ಡ ಅಕ್ಷರ</string>
+    <string name="auth_rule_digit">ಸಂಖ್ಯೆ</string>
+    <string name="auth_rule_symbol">ಚಿಹ್ನೆ</string>
+    <string name="auth_switch_lang_en">English</string>
+    <string name="auth_switch_lang_kn">ಕನ್ನಡ</string>
+    <string name="auth_legal_privacy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
+    <string name="auth_legal_terms">ನಿಯಮಗಳು</string>
 </resources>

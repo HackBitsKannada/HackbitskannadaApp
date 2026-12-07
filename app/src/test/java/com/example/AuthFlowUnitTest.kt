@@ -27,6 +27,7 @@ import com.example.data.repositories.SupabaseProfileRepositoryImpl
 import com.example.presentation.viewmodels.AuthEvent
 import com.example.presentation.viewmodels.AuthScreenError
 import com.example.presentation.viewmodels.AuthViewModel
+import com.example.presentation.viewmodels.SubmitVisualState
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.CoroutineScope
@@ -268,6 +269,118 @@ class AuthFlowUnitTest {
         }
     }
 
+    @Test
+    fun passwordStrength_evaluatesLengthUppercaseDigitAndSymbol() {
+        val empty = AuthViewModel.evaluatePasswordStrength("")
+        assertEquals(0, empty.score)
+        assertFalse(empty.hasMinLength)
+        assertFalse(empty.hasUppercase)
+        assertFalse(empty.hasDigit)
+        assertFalse(empty.hasSymbol)
+
+        val weak = AuthViewModel.evaluatePasswordStrength("abc")
+        assertEquals(0, weak.score)
+
+        val fair = AuthViewModel.evaluatePasswordStrength("abcdefgh")
+        assertEquals(1, fair.score)
+        assertTrue(fair.hasMinLength)
+
+        val strong = AuthViewModel.evaluatePasswordStrength("Abcdefg1")
+        assertEquals(3, strong.score)
+        assertTrue(strong.hasMinLength)
+        assertTrue(strong.hasUppercase)
+        assertTrue(strong.hasDigit)
+        assertFalse(strong.hasSymbol)
+
+        val fortress = AuthViewModel.evaluatePasswordStrength("HackBits@2026")
+        assertEquals(4, fortress.score)
+        assertTrue(fortress.hasMinLength)
+        assertTrue(fortress.hasUppercase)
+        assertTrue(fortress.hasDigit)
+        assertTrue(fortress.hasSymbol)
+    }
+
+    @Test
+    fun submitStateAndShakeKey_transitionAcrossValidationSuccessAndError() = runTest(testDispatcher) {
+        val harness = Harness()
+        try {
+            val vm = harness.createViewModel(successHoldMs = 0L)
+            assertEquals(SubmitVisualState.IDLE, vm.uiState.value.submitState)
+            assertEquals(0, vm.uiState.value.validationShakeKey)
+
+            vm.signIn(email = "invalid-email", password = "password123")
+            assertEquals(SubmitVisualState.ERROR, vm.uiState.value.submitState)
+            assertEquals(1, vm.uiState.value.validationShakeKey)
+
+            vm.clearError()
+            assertEquals(SubmitVisualState.IDLE, vm.uiState.value.submitState)
+            assertNull(vm.uiState.value.formError)
+
+            vm.signIn(email = "learner@example.com", password = "password123")
+            advanceUntilIdle()
+            assertEquals(SubmitVisualState.SUCCESS, vm.uiState.value.submitState)
+        } finally {
+            harness.dispose()
+        }
+    }
+
+    @Test
+    fun login_missingOrFailingProfileRow_safelyDefaultsToLearner() = runTest(testDispatcher) {
+        val harness = Harness()
+        try {
+            harness.authApi.nextUserId = "missing_profile_user"
+            val vm1 = harness.createViewModel(redirectToAdmin = true, successHoldMs = 0L)
+            val events1 = mutableListOf<AuthEvent>()
+            val job1 = launch { vm1.events.collect { events1.add(it) } }
+
+            vm1.signIn(email = "newuser@example.com", password = "password123")
+            advanceUntilIdle()
+
+            val signedIn1 = events1.filterIsInstance<AuthEvent.SignedIn>().single()
+            assertFalse(signedIn1.isAdmin)
+            job1.cancel()
+
+            harness.authRepository.signOut()
+            harness.authApi.nextUserId = "admin_user"
+            harness.postgrestApi.profileGetErrorCode = 500
+            val vm2 = harness.createViewModel(redirectToAdmin = true, successHoldMs = 0L)
+            val events2 = mutableListOf<AuthEvent>()
+            val job2 = launch { vm2.events.collect { events2.add(it) } }
+
+            vm2.signIn(email = "admin@hackbitskannada.in", password = "password123")
+            advanceUntilIdle()
+
+            val signedIn2 = events2.filterIsInstance<AuthEvent.SignedIn>().single()
+            assertFalse(signedIn2.isAdmin)
+            job2.cancel()
+        } finally {
+            harness.dispose()
+        }
+    }
+
+    @Test
+    fun updateProfile_preservesAdminRoleWhenUpsertReturnsEmptyBody() = runTest(testDispatcher) {
+        val harness = Harness()
+        try {
+            harness.authApi.nextUserId = "admin_user"
+            harness.authRepository.signInWithEmail("admin@hackbitskannada.in", "password123", rememberSession = true)
+            harness.profileRepository.refreshProfile().getOrThrow()
+
+            val updated = harness.profileRepository.updateProfile(
+                displayName = "Admin Updated",
+                handle = "admin_hb",
+                bioEn = "Maintainer",
+                bioKn = "ನಿರ್ವಾಹಕರು",
+            ).getOrThrow()
+
+            assertEquals("admin", updated.role)
+            assertTrue(updated.isAdmin)
+            assertEquals("Admin Updated", updated.displayName)
+        } finally {
+            harness.dispose()
+        }
+    }
+
     private inner class Harness(online: Boolean = true) {
         private val scope = CoroutineScope(SupervisorJob() + testDispatcher)
         val moshi: Moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
@@ -309,12 +422,16 @@ class AuthFlowUnitTest {
             currentTimeSec = { 1000L },
         )
 
-        fun createViewModel(redirectToAdmin: Boolean = false) = AuthViewModel(
+        fun createViewModel(
+            redirectToAdmin: Boolean = false,
+            successHoldMs: Long = 0L,
+        ) = AuthViewModel(
             isSupabaseConfigured = true,
             redirectToAdmin = redirectToAdmin,
             authRepository = authRepository,
             profileRepository = profileRepository,
             bookmarkRepository = bookmarkRepository,
+            successHoldMs = successHoldMs,
         )
 
         fun dispose() {
@@ -405,6 +522,7 @@ class AuthFlowUnitTest {
     }
 
     private class FakePhase2PostgrestApi : SupabasePostgrestApi {
+        var profileGetErrorCode: Int? = null
         private val profiles = mapOf(
             "learner_user" to ProfileDto(
                 id = "learner_user",
@@ -445,6 +563,9 @@ class AuthFlowUnitTest {
             idFilter: String,
             limit: Int,
         ): Response<List<ProfileDto>> {
+            profileGetErrorCode?.let { code ->
+                return Response.error(code, "{}".toResponseBody("application/json".toMediaType()))
+            }
             val uid = idFilter.removePrefix("eq.")
             return Response.success(listOfNotNull(profiles[uid]))
         }

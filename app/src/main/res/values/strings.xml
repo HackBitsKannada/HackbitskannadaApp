@@ -342,4 +342,32 @@
     <string name="auth_admin_role_learner_notice">Signed in as a learner. Administrator role in Supabase is required for Admin Dashboard access.</string>
     <string name="auth_profile_admin_signin_title">Admin Dashboard</string>
     <string name="auth_profile_admin_signin_subtitle">Sign in as administrator to manage resources</string>
+
+    <!-- Phase 3: Premium Animated Login Experience -->
+    <string name="auth_intro_brand_hackbits">HACKBITS</string>
+    <string name="auth_intro_brand_kannada">KANNADA</string>
+    <string name="auth_intro_tagline">Your next idea starts here.</string>
+    <string name="auth_intro_skip">Skip</string>
+    <string name="auth_login_creator_heading">Welcome back, Creator.</string>
+    <string name="auth_login_creator_subtitle">Your technology journey continues here.</string>
+    <string name="auth_login_supporting_motto">Learn technology. Explore tools. Build something extraordinary.</string>
+    <string name="auth_btn_signing_in">Signing in…</string>
+    <string name="auth_btn_access_granted">Access Granted</string>
+    <string name="auth_btn_creating_account">Creating account…</string>
+    <string name="auth_btn_account_created">Account Created</string>
+    <string name="auth_btn_sending_reset">Sending reset link…</string>
+    <string name="auth_btn_reset_sent">Reset Link Sent</string>
+    <string name="auth_password_strength_label">Password strength</string>
+    <string name="auth_strength_weak">Weak</string>
+    <string name="auth_strength_fair">Fair</string>
+    <string name="auth_strength_strong">Strong</string>
+    <string name="auth_strength_fortress">Fortress</string>
+    <string name="auth_rule_min_length">8+ chars</string>
+    <string name="auth_rule_uppercase">Uppercase</string>
+    <string name="auth_rule_digit">Number</string>
+    <string name="auth_rule_symbol">Symbol</string>
+    <string name="auth_switch_lang_en">English</string>
+    <string name="auth_switch_lang_kn">ಕನ್ನಡ</string>
+    <string name="auth_legal_privacy">Privacy Policy</string>
+    <string name="auth_legal_terms">Terms</string>
 </resources>
